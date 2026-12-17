@@ -74,12 +74,16 @@ DEVICES
 """)
                     
 def more_patching(outdir : os.PathLike):
-    """# handle this issue: https://github.com/juanboro/esphome-rtl_433-decoder/issues/3"""
+    """# handle this issue: https://github.com/juanboro/esphome-rtl_433-decoder/issues/3
+       # and this issue: https://github.com/juanboro/esphome-rtl_433-decoder/issues/7
+    """
 
     for patchit in ("src/rtl_433/list.c","include/list.h"):
         patchfile = outdir / patchit
         patchfile.write_text(patchfile.read_text().replace("list_remove","rtl433_list_remove").replace("list_clear","rtl433_list_clear"))
-            
+
+    patchfile=outdir / "include/fatal.h"
+    patchfile.write_text(patchfile.read_text().replace("WARN(","WARNRTL433("))
 
 def main():
     rtl433dir=Path(__file__).resolve().parent.parent

@@ -130,8 +130,8 @@ void rtl_433_Decoder::processSignal(pulse_data_t* rtl_pulses,void* ctx) {
     //logprintfLn(LOG_DEBUG, "processSignal() signal placed on rtl_433_Queue");
   }
 }
+void rtl_433_Decoder::processRaw(std::span<const int32_t> rawdata,void* ctx) {
 
-void rtl_433_Decoder::processRaw(const std::vector<int32_t> &rawdata,void* ctx) {
   pulse_data_t* rtl_pulses = (pulse_data_t*)heap_caps_calloc(1, sizeof(pulse_data_t), MALLOC_CAP_INTERNAL);
   if (!rtl_pulses) {
     logprintfLn(LOG_ERR, "ERROR: Failed to allocate memory for rtl_pulses");
