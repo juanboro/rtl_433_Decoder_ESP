@@ -33,6 +33,7 @@ exclude_list=set("""blueline deltadore_x3d flex_decoder geo_minim rosstech_dcu70
 def do_copy_exact(rtl433dir,outdir):
     for filepattern in copy_exact:
         for srcfilename in rtl433dir.glob(filepattern):
+            if 'geo_minim' in srcfilename.name: continue
             outfilename=outdir / srcfilename.relative_to(rtl433dir).as_posix().replace("src/","src/rtl_433/")
             shutil.copy(srcfilename,outfilename)
 
