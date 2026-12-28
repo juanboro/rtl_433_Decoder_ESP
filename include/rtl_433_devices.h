@@ -146,7 +146,6 @@
     DECL(generic_motion)             \
     DECL(generic_remote)             \
     DECL(generic_temperature_sensor) \
-    DECL(geo_minim)                  \
     DECL(gm_car_remote)              \
     DECL(govee)                      \
     DECL(govee_h5054)                \

@@ -19,7 +19,7 @@ src/devices/*.c
 """.split()
 
 # These probably can be fixed to work if need be with a little work...
-exclude_list=set("""blueline deltadore_x3d flex_decoder rosstech_dcu706 secplus_v2""".split())
+exclude_list=set("""blueline deltadore_x3d flex_decoder geo_minim rosstech_dcu706 secplus_v2""".split())
 
 # forked: manually review for updates
 #src/r_api.c
