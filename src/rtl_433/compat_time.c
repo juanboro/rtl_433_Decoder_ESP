@@ -36,6 +36,37 @@ int gettimeofday(struct timeval *tv, void *tz)
 
 #endif // _WIN32
 
+#ifdef ESP_PLATFORM
+time_t timegm(struct tm *tm) {
+  int year = tm->tm_year + 1900;
+  unsigned month = tm->tm_mon + 1;
+  unsigned day = tm->tm_mday;
+
+  // Normalize out-of-range months if the caller didn't (e.g., month == 12 or < 0)
+  if (tm->tm_mon < 0 || tm->tm_mon > 11) {
+    year += tm->tm_mon / 12;
+    int m = tm->tm_mon % 12;
+    if (m < 0) {
+      m += 12;
+      year--;
+    }
+    month = (unsigned)(m + 1);
+  }
+
+  year -= month <= 2;
+  const int era = (year >= 0 ? year : year - 399) / 400;
+  const unsigned yoe = (unsigned)(year - era * 400);                      // [0, 399]
+  const unsigned doy = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1; // [0, 365]
+  const unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;             // [0, 146096]
+  long long days = (long long)era * 146097LL + (long long)doe - 719468LL; // days since 1970-01-01
+
+  return (time_t)(days * 86400LL +
+                  (long long)tm->tm_hour * 3600LL +
+                  (long long)tm->tm_min * 60LL +
+                  (long long)tm->tm_sec);
+}
+#endif
+
 int timeval_subtract(struct timeval *result, struct timeval const *x, struct timeval const *y)
 {
     // Copy one input

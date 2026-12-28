@@ -16,6 +16,7 @@
 #else
 #include <sys/time.h>
 #ifdef ESP_PLATFORM
+/* from AI and Howard Hinnant */
 #include <time.h>
 time_t timegm(struct tm *tm);
 #endif
