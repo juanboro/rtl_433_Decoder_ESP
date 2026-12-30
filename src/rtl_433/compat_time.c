@@ -37,7 +37,7 @@ int gettimeofday(struct timeval *tv, void *tz)
 #endif // _WIN32
 
 #ifdef ESP_PLATFORM
-time_t timegm(struct tm *tm) {
+time_t rtl433_timegm(struct tm *tm) {
   int year = tm->tm_year + 1900;
   unsigned month = tm->tm_mon + 1;
   unsigned day = tm->tm_mday;

@@ -18,7 +18,8 @@
 #ifdef ESP_PLATFORM
 /* from AI and Howard Hinnant */
 #include <time.h>
-time_t timegm(struct tm *tm);
+time_t rtl433_timegm(struct tm *tm);
+#define timegm rtl433_timegm
 #endif
 #endif
 
